@@ -1,0 +1,26 @@
+clc;
+clear;
+close;
+
+// executing the pskmod and qammod codes
+exec('C:\Users\lokha\Downloads\pskmod.sci');
+exec('C:\Users\lokha\Downloads\qammod.sci');
+n =4;
+m= 2^n;
+x=0:m-1;
+
+z=pskmod(x,m);
+y=qammod(x,m);
+
+scf();
+subplot(1,2,1);
+scatter(real(z),imag(z),"fill");
+h=gca();
+h.data_bounds = [-1.5,1.5,-1.5,1.5];
+xtitle('m ary psk','inphase','quadrature');
+
+subplot(1,2,2);
+scatter(real(y),imag(y),"fill");
+h=gca();
+h.data_bounds =[-3.5,3.5,-3.5,3.5];
+xtitle('qam ','inphase',"quadrature");

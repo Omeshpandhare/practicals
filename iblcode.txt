@@ -1,0 +1,48 @@
+clc;
+clear;
+
+n= input(' enter the no of codeword length in lbc(6)');
+k= input(' enter the message bits length(3)');
+p= input(' enter parity matrix[1 0 1 ; 0 1 1; 1 1 0]');
+g=  [eye(k,k) p];
+d= [ 0 0 0; 0 0 1; 0 1 0; 0 1 1; 1 0 0; 1 0 1; 1 1 0; 1 1 1];
+c= modulo(d*g , 2);
+disp(' generator matrix',g);
+disp(' all codewords',c);
+Hw = zeros(2^k , 1);
+for i = 1:2^k
+    wt = 0;
+    for j = 1:n
+        if c(i,j) == 1 then
+            wt = wt + 1;
+        end
+     end
+     Hw(i) = wt;
+end
+y = [ c,Hw];
+disp( 'code vector with hamming weight',y);
+dmin = Hw(2);
+for i = 2: 2^k
+    if dmin > Hw(i) then
+        dmin = Hw(i);
+     end
+end
+disp(' maximum hamming dist', dmin);
+td= dmin-1;
+disp(' error detection capability',td);
+tc = ( dmin-1)/2;
+disp(' error correcting ability', tc);
+disp(' transpose of matrix p', p');
+r= input(' enter recieved keyword [ 1 0 0 0 1 1]');
+H = [ p',eye(n-k,n-k)];
+disp(' the parity check matrix', H);
+disp(' the transpose of parity check matrix', H');
+synd = modulo(r*H',2);
+disp(' he syndrome for above recieved codeword is', synd);
+for i = 1: size(H',1)
+    if(H'(i,1:n-k)) == synd then
+        r(i) = 1 - r (i);
+        disp('by matcing synd with parity check matrix  transpose the error at index',i);
+    end
+end
+disp(' corrected keyword',r);
